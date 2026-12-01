@@ -4,6 +4,14 @@ const form = document.querySelector("#search-form");
 const search = document.querySelector("#search");
 const results = document.querySelector("#results");
 
+// Load the saved watchlist from localStorage
+let watchlist = JSON.parse(localStorage.getItem("watchlist")) || [];
+
+// Save the watchlist to localStorage
+function saveWatchlist() 
+{
+    localStorage.setItem("watchlist", JSON.stringify(watchlist));
+}
 
 // Search for TV shows using the TVmaze API
 async function searchShows(name) {
@@ -16,16 +24,16 @@ async function searchShows(name) {
             `https://api.tvmaze.com/search/shows?q=${encodeURIComponent(name)}`
         );
 
-        if (!response.ok) {
+        if (!response.ok) 
             throw new Error("Could not load shows");
-        }
-
+        
         const data = await response.json();
 
         results.innerHTML = "";
 
         // Check if there are no results
-        if (data.length === 0) {
+        if (data.length === 0) 
+        {
             results.textContent = "No shows found.";
             return;
         }
@@ -59,7 +67,8 @@ async function searchShows(name) {
             addButton.textContent = "Add to Watchlist";
 
             // Check if the show is already in the watchlist
-            if (document.querySelector(`[data-show-id="${show.id}"]`)) {
+            if (document.querySelector(`[data-show-id="${show.id}"]`)) 
+            {
                 addButton.textContent = "Already Added";
                 addButton.disabled = true;
             }
@@ -82,6 +91,21 @@ async function searchShows(name) {
                 const selectedCategory = document.querySelector(
                     `#${category.value}`
                 );
+
+                // Create an object containing the show's information
+                const savedShow = {
+                    id: show.id,
+                    name: show.name,
+                    rating: show.rating.average,
+                    image: show.image ? show.image.medium : null,
+                    category: category.value
+                };
+
+                // Add the show to our watchlist array
+                watchlist.push(savedShow);
+
+                // Save the updated watchlist
+                saveWatchlist();
 
                 // Copy the show
                 const watchlistItem = li.cloneNode(true);
@@ -108,13 +132,23 @@ async function searchShows(name) {
 
                 // Move show to another category
                 moveButton.addEventListener("click", () => {
-
                     const newCategory = document.querySelector(
                         `#${moveCategory.value}`
                     );
 
-                    newCategory.append(watchlistItem);
+                // Update the show's category in our array
+                const savedShow = watchlist.find(
+                    (show) => show.id === Number(watchlistItem.dataset.showId)
+                );
 
+                if (savedShow) 
+                    savedShow.category = moveCategory.value;   
+
+                // Move the show on the page
+                newCategory.append(watchlistItem);
+
+                // Save the updated watchlist
+                saveWatchlist();
                 });
 
                 // Create Remove button
@@ -124,13 +158,20 @@ async function searchShows(name) {
 
                 // Remove the show
                 removeButton.addEventListener("click", () => {
-
+                    // Remove the show from the page
                     watchlistItem.remove();
 
-                    // Allow the show to be added again
+                    // Remove the show from our watchlist array
+                    watchlist = watchlist.filter(
+                        (show) => show.id !== Number(watchlistItem.dataset.showId)
+                    );
+
+                    // Save the updated watchlist
+                    saveWatchlist();
+
+                    // Re-enable the Add button
                     addButton.textContent = "Add to Watchlist";
                     addButton.disabled = false;
-
                 });
 
                 // Add controls to the show
