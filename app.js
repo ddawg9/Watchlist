@@ -13,6 +13,75 @@ function saveWatchlist()
     localStorage.setItem("watchlist", JSON.stringify(watchlist));
 }
 
+// Load saved shows and display them in their categories
+function loadWatchlist() {
+    watchlist.forEach((show) => {
+        const li = document.createElement("li");
+
+        li.dataset.showId = show.id;
+
+        // Create the show title
+        const title = document.createElement("h3");
+        title.textContent = show.name;
+
+        // Create the rating
+        const rating = document.createElement("p");
+        rating.textContent = "Rating: " + (show.rating ?? "N/A");
+
+        li.append(title, rating);
+
+        // Add the poster if one exists
+        if (show.image) {
+            const poster = document.createElement("img");
+            poster.src = show.image;
+            poster.alt = show.name + " poster";
+            li.prepend(poster);
+        }
+
+        // Create the category dropdown
+        const moveCategory = document.createElement("select");
+        moveCategory.innerHTML = `
+            <option value="want-to-watch">Want to Watch</option>
+            <option value="ongoing">Ongoing</option>
+            <option value="completed">Completed</option>
+        `;
+
+        moveCategory.value = show.category;
+
+        // Create the Move button
+        const moveButton = document.createElement("button");
+        moveButton.textContent = "Move";
+
+        moveButton.addEventListener("click", () => {
+            show.category = moveCategory.value;
+
+            document.querySelector(`#${show.category}`).append(li);
+
+            saveWatchlist();
+        });
+
+        // Create the Remove button
+        const removeButton = document.createElement("button");
+        removeButton.textContent = "Remove";
+        removeButton.className = "remove-button";
+
+        removeButton.addEventListener("click", () => {
+            li.remove();
+
+            watchlist = watchlist.filter(
+                (item) => item.id !== show.id
+            );
+
+            saveWatchlist();
+        });
+
+        li.append(moveCategory, moveButton, removeButton);
+
+        // Put the show in its saved category
+        document.querySelector(`#${show.category}`).append(li);
+    });
+}
+
 // Search for TV shows using the TVmaze API
 async function searchShows(name) {
 
@@ -233,3 +302,5 @@ form.addEventListener("submit", (event) => {
     }
 
 });
+
+loadWatchlist();
