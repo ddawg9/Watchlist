@@ -1,3 +1,4 @@
+
 body {
     font-family: Arial, sans-serif;
     background-color: #f4f4f8;
@@ -19,14 +20,14 @@ main section {
     border: 1px solid #ddd;
 }
 
-
+/* Section headings */
 section h2 {
     margin-top: 0;
     padding-bottom: 10px;
     border-bottom: 2px solid #e5e5e5;
 }
 
-
+/* Search form */
 #search-form {
     display: flex;
     gap: 10px;
@@ -54,6 +55,7 @@ button:hover {
     background-color: #4655b5;
 }
 
+/* Lists */
 ul {
     padding-left: 20px;
 }
@@ -64,7 +66,7 @@ footer {
     color: #666;
 }
 
-/*shows side by side*/
+/* Shows side by side with horizontal scrolling */
 #results,
 #want-to-watch,
 #ongoing,
@@ -86,7 +88,7 @@ footer {
     overflow-y: hidden;
 }
 
-/*Single show per thingy*/
+/* Individual show cards */
 #results li,
 #want-to-watch li,
 #ongoing li,
@@ -101,7 +103,7 @@ footer {
     box-sizing: border-box;
 }
 
-/*Shows images*/
+/* Show images */
 #results img,
 #want-to-watch img,
 #ongoing img,
@@ -109,4 +111,55 @@ footer {
     width: 100%;
     max-width: 180px;
     border-radius: 8px;
+}
+
+/* Category dropdowns inside watchlist */
+#want-to-watch select,
+#ongoing select,
+#completed select {
+    width: 100%;
+    padding: 8px;
+    margin-top: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+/* Move button */
+#want-to-watch button:not(.remove-button),
+#ongoing button:not(.remove-button),
+#completed button:not(.remove-button) {
+    background-color: #5b6cdb;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 8px 15px;
+    margin-top: 8px;
+    cursor: pointer;
+}
+
+#want-to-watch button:not(.remove-button):hover,
+#ongoing button:not(.remove-button):hover,
+#completed button:not(.remove-button):hover {
+    background-color: #4655b5;
+}
+
+/* Remove button */
+.remove-button {
+    background-color: #d9534f;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 8px 15px;
+    margin-top: 8px;
+    cursor: pointer;
+}
+
+.remove-button:hover {
+    background-color: #b52b27;
+}
+
+/* Disabled buttons */
+button:disabled {
+    background-color: #999;
+    cursor: not-allowed;
 }

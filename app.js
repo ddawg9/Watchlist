@@ -1,3 +1,4 @@
+
 // Get the HTML elements
 const form = document.querySelector("#search-form");
 const search = document.querySelector("#search");
@@ -88,16 +89,40 @@ async function searchShows(name) {
                 // Give the show a unique ID
                 watchlistItem.dataset.showId = show.id;
 
-                // Remove the dropdown and Add button
+                // Remove the original dropdown and Add button
                 watchlistItem.querySelector("select").remove();
                 watchlistItem.querySelector("button").remove();
+
+                // Create Move category dropdown
+                const moveCategory = document.createElement("select");
+
+                moveCategory.innerHTML = `
+                    <option value="want-to-watch">Want to Watch</option>
+                    <option value="ongoing">Ongoing</option>
+                    <option value="completed">Completed</option>
+                `;
+
+                // Create Move button
+                const moveButton = document.createElement("button");
+                moveButton.textContent = "Move";
+
+                // Move show to another category
+                moveButton.addEventListener("click", () => {
+
+                    const newCategory = document.querySelector(
+                        `#${moveCategory.value}`
+                    );
+
+                    newCategory.append(watchlistItem);
+
+                });
 
                 // Create Remove button
                 const removeButton = document.createElement("button");
                 removeButton.textContent = "Remove";
                 removeButton.className = "remove-button";
 
-                // Remove the show when clicked
+                // Remove the show
                 removeButton.addEventListener("click", () => {
 
                     watchlistItem.remove();
@@ -108,8 +133,12 @@ async function searchShows(name) {
 
                 });
 
-                // Add Remove button to the show
-                watchlistItem.append(removeButton);
+                // Add controls to the show
+                watchlistItem.append(
+                    moveCategory,
+                    moveButton,
+                    removeButton
+                );
 
                 // Add show to the selected category
                 selectedCategory.append(watchlistItem);
@@ -135,7 +164,7 @@ async function searchShows(name) {
 
             }
 
-            // Display the search result
+            // Display search result
             results.append(li);
 
         });
