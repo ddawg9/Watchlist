@@ -232,10 +232,17 @@ button:disabled {
     }
 }
 
-/* Keyboard accessibility */
+/* Keyboard navigation */
 button:focus-visible,
 input:focus-visible,
 select:focus-visible {
     outline: 0.1875rem solid #1d4ed8;
     outline-offset: 0.1875rem;
+}
+
+/* Improve keyboard focus on interactive elements */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    box-shadow: 0 0 0 0.125rem white;
 }
