@@ -42,6 +42,7 @@ section h2 {
     border-radius: 0.3125rem;
 }
 
+/* Buttons */
 button {
     padding: 0.625rem 1.25rem;
     border: none;
@@ -75,15 +76,12 @@ footer {
     flex-direction: row;
     flex-wrap: nowrap;
     gap: 1.25rem;
-
     width: 100%;
     max-width: 100%;
     box-sizing: border-box;
-
     padding: 0.625rem;
     margin: 0;
     list-style: none;
-
     overflow-x: auto;
     overflow-y: hidden;
 }
@@ -98,7 +96,6 @@ footer {
     border-radius: 0.625rem;
     padding: 0.9375rem;
     text-align: center;
-
     flex: 0 0 11.25rem;
     box-sizing: border-box;
 }
@@ -164,10 +161,8 @@ button:disabled {
     cursor: not-allowed;
 }
 
-
 /* Mobile layout */
 @media (max-width: 37.5rem) {
-
     body {
         padding: 0.625rem;
     }
@@ -238,11 +233,5 @@ input:focus-visible,
 select:focus-visible {
     outline: 0.1875rem solid #1d4ed8;
     outline-offset: 0.1875rem;
-}
-
-/* Improve keyboard focus on interactive elements */
-button:focus-visible,
-input:focus-visible,
-select:focus-visible {
     box-shadow: 0 0 0 0.125rem white;
 }
