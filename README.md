@@ -4,7 +4,7 @@
 
 - **Course:** COSC 219 – Client-side Web Systems
 - **Project:** Final Project (M4)
-- **Developer:** Sam Scanland-Hogg
+- **Developer:** Sam Scanland Hogg
 - **Repository:** https://github.com/ddawg9/Watchlist
 - **Live Application:** https://ddawg9.github.io/Watchlist/index
 
@@ -34,8 +34,8 @@ Users can keep track of shows they want to watch, are currently watching, or hav
 
 ## Technologies Used
 
-- **HTML5:** Application structure and semantic elements.
-- **CSS3:** Styling, Flexbox layout, responsive design, and focus indicators.
+- **HTML:** Application structure and semantic elements.
+- **CSS:** Styling, Flexbox layout, responsive design, and focus indicators.
 - **JavaScript:** API requests, DOM manipulation, event handling, and application functionality.
 - **TVmaze API:** Live television show information.
 - **localStorage:** Persistent browser storage.
